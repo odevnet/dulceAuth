@@ -25,7 +25,6 @@ namespace src;
  */
 class Session
 {
-    private static bool $sessionStarted = false;
 
     /**
      * Configure the session with some options.
@@ -55,15 +54,29 @@ class Session
     }
 
     /**
-     * Method for start of session.
+     * Start the PHP session if it is not already active.
+     *
+     * Supports sessions started by the host application.
      *
      * @return void
+     * @throws \RuntimeException If the session cannot be started.
      */
     public static function start(): void
     {
-        if (!self::$sessionStarted) {
-            session_start();
-            self::$sessionStarted = true;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            return;
+        }
+
+        if (session_status() === PHP_SESSION_DISABLED) {
+            throw new \RuntimeException(
+                'PHP sessions are disabled.'
+            );
+        }
+
+        if (!session_start()) {
+            throw new \RuntimeException(
+                'Unable to start the PHP session.'
+            );
         }
     }
 
