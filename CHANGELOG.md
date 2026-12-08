@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.1.2] - 2026-12-08
+
+### Fixed
+
+- Fixed an issue in `Session::start()` where a PHP session could be started redundantly if the host application had already initiated one.
+
+- Replaced the internal `$sessionStarted` flag with `session_status()` to verify the actual session state.
+
+- Improved handling of cases where sessions are disabled or cannot be started, by throwing `RuntimeException` exceptions.
+
+## [2.1.1] - 2026-06-09
+
+### Fixed
+
+- Fixed the sending of the OTP verification email during `login()` and `resendOtp()` when two-step authentication is enabled.
+
+- Unified the sending of these emails via `DulceMail::sendOtpEmail()`, reusing the configurable OTP template and the `DULCE_AUTH_EMAIL_FROM` constant.
+
 ## [2.1.0] - 2026-06-09
 
 ### Added
